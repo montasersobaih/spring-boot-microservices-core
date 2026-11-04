@@ -9,6 +9,15 @@ import org.springframework.core.env.PropertySource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
+/**
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
+ *
+ * @author Montaser Jamal
+ * @email montaser.jjs@proton.me
+ * @created 04-11-2026
+ * @since 1.0.0
+ */
+
 public final class CommonCoreEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
     @Override

@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 
 /**
- * <p><b>Project:</b> mini-order-system</p>
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
  *
  * @author Montaser Jamal
  * @email montaser.jjs@proton.me
