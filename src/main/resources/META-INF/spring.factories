@@ -1,0 +1,2 @@
+org.springframework.context.ApplicationContextInitializer=com.mj.miniordersystem.common.context.ApplicationContextInitializer
+org.springframework.boot.env.EnvironmentPostProcessor=com.mj.miniordersystem.common.environment.CommonCoreEnvironmentPostProcessor

@@ -1,0 +1,44 @@
+package com.mj.spring.boot.core.utilities;
+
+import java.util.Objects;
+import java.util.function.Function;
+
+/**
+ * <p><b>Project:</b> mini-order-system</p>
+ *
+ * @author Montaser Jamal
+ * @email montaser.jjs@proton.me
+ * @created 01-11-2026
+ * @since 1.0.0
+ */
+
+public final class StringUtils {
+
+    private StringUtils() {}
+
+    public static String capitalize(String string) {
+        return perform(string, Character::toUpperCase);
+    }
+
+    public static String decapitalize(String string) {
+        return perform(string, Character::toLowerCase);
+    }
+
+    public static boolean isNullOrEmpty(String string) {
+        return Objects.isNull(string) || string.isEmpty();
+    }
+
+    public static boolean isNotEmpty(String string) {
+        return !string.isEmpty();
+    }
+
+    private static String perform(String string, Function<Character, Character> function) {
+        if (isNullOrEmpty(string)) {
+            return string;
+        }
+
+        var fChar = string.charAt(0);
+        var rString = string.substring(1);
+        return String.format("%c%s", function.apply(fChar), rString);
+    }
+}
