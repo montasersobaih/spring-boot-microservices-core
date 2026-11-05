@@ -1,2 +1,2 @@
 org.springframework.context.ApplicationContextInitializer=com.mj.spring.boot.core.context.ApplicationContextInitializer
-org.springframework.boot.EnvironmentPostProcessor=com.mj.spring.boot.core.environment.CommonCoreEnvironmentPostProcessor
+org.springframework.boot.EnvironmentPostProcessor=com.mj.spring.boot.core.environment.EnvironmentPostProcessor

@@ -1,7 +1,6 @@
 package com.mj.spring.boot.core.environment;
 
 import java.io.IOException;
-import org.springframework.boot.EnvironmentPostProcessor;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.core.env.ConfigurableEnvironment;
@@ -17,7 +16,7 @@ import org.springframework.core.io.Resource;
  * @since 1.0.0
  */
 
-public final class CommonCoreEnvironmentPostProcessor implements EnvironmentPostProcessor {
+public final class EnvironmentPostProcessor implements org.springframework.boot.EnvironmentPostProcessor {
 
     private static final String RESOURCE_NAME = "common-core.yml";
 
