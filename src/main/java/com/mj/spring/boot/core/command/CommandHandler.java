@@ -9,6 +9,7 @@ package com.mj.spring.boot.core.command;
  * @since 1.0.0
  */
 
+@FunctionalInterface
 public interface CommandHandler<T extends Command<R>, R> {
 
     R handle(T command);

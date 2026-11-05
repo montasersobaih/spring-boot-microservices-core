@@ -1,7 +1,6 @@
 package com.mj.spring.boot.core.command;
 
 import com.mj.spring.boot.core.utilities.StringUtils;
-import java.util.Optional;
 
 /**
  * <p><b>Project:</b> spring-boot-starter-microservice</p>
@@ -15,11 +14,6 @@ import java.util.Optional;
 public interface Command<R> {
 
     default String getHandlerName() {
-        return Optional.of(this)
-                .map(Object::getClass)
-                .map(Class::getSimpleName)
-                .map(StringUtils::decapitalize)
-                .map(commandName -> commandName.concat("Handler"))
-                .orElse("");
+        return StringUtils.decapitalize(getClass().getSimpleName()).concat("Handler");
     }
 }
