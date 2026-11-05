@@ -1,5 +1,6 @@
 package com.mj.spring.boot.core.utilities;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -15,6 +16,14 @@ import java.util.function.Function;
 public final class StringUtils {
 
     private StringUtils() {}
+
+    public static String toLowerCase(String string) {
+        return string.toLowerCase(Locale.ROOT);
+    }
+
+    public static String toUpperCase(String string) {
+        return string.toUpperCase(Locale.ROOT);
+    }
 
     public static String capitalize(String string) {
         return perform(string, Character::toUpperCase);
