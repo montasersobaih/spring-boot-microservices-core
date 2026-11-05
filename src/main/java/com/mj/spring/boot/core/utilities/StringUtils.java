@@ -33,6 +33,10 @@ public final class StringUtils {
         return perform(string, Character::toLowerCase);
     }
 
+    public static boolean isNotBlank(String string) {
+        return !string.isBlank();
+    }
+
     public static boolean isNullOrEmpty(String string) {
         return Objects.isNull(string) || string.isEmpty();
     }
