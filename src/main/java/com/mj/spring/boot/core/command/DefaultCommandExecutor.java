@@ -1,11 +1,8 @@
 package com.mj.spring.boot.core.command;
 
-import org.springframework.beans.BeansException;
+import com.mj.spring.boot.core.exception.HandlerNotFoundException;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
-import org.springframework.stereotype.Component;
 
 /**
  * <p><b>Project:</b> spring-boot-starter-microservice</p>
@@ -16,27 +13,23 @@ import org.springframework.stereotype.Component;
  * @since 1.0.0
  */
 
-@Component
-@ConditionalOnMissingBean(CommandExecutor.class)
-final class DefaultCommandExecutor implements CommandExecutor, ApplicationContextAware {
+public final class DefaultCommandExecutor implements CommandExecutor {
 
-    private ApplicationContext aContext;
+    private final ApplicationContext context;
 
-    @Override
-    public void setApplicationContext(ApplicationContext aContext) throws BeansException {
-        this.aContext = aContext;
+    public DefaultCommandExecutor(ApplicationContext context) {
+        this.context = context;
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T extends Command<R>, R> R execute(T command) {
-        var hBeanName = command.getHandlerName();
+        var handlerName = command.getHandlerName();
 
         try {
-            return ((CommandHandler<T, R>) aContext.getBean(hBeanName)).handle(command);
+            return ((CommandHandler<T, R>) context.getBean(handlerName)).handle(command);
         } catch (NoSuchBeanDefinitionException ex) {
-            var messageKey = "";
-            throw new RuntimeException(messageKey);
+            throw new HandlerNotFoundException(handlerName);
         }
     }
 }
