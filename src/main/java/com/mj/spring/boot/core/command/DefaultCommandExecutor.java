@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.command;
 
-import com.mj.spring.boot.core.exception.HandlerNotFoundException;
+import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.context.ApplicationContext;
 
@@ -29,7 +29,7 @@ public final class DefaultCommandExecutor implements CommandExecutor {
         try {
             return ((CommandHandler<T, R>) context.getBean(handlerName)).handle(command);
         } catch (NoSuchBeanDefinitionException ex) {
-            throw new HandlerNotFoundException(handlerName);
+            throw new CQRSHandlerNotFoundException(handlerName);
         }
     }
 }
