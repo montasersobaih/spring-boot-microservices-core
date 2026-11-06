@@ -1,0 +1,40 @@
+package com.mj.spring.boot.core.exception.handler;
+
+import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
+import com.mj.spring.boot.core.response.ApiResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.MessageSource;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+/**
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
+ *
+ * @author Montaser Jamal
+ * @email montaser.jjs@proton.me
+ * @created 01-11-2026
+ * @since 1.0.0
+ */
+
+@RestControllerAdvice
+public final class ApplicationExceptionHandler extends BaseExceptionHandler {
+
+    @Autowired
+    public ApplicationExceptionHandler(MessageSource messageSource) {
+        super(messageSource);
+    }
+
+    @ExceptionHandler(CQRSHandlerNotFoundException.class)
+    public ApiResponse<?> handle(CQRSHandlerNotFoundException exception) {
+        var message = super.translateMessage(exception.getMessage());
+        log.warn("CQRS handler not found: {}", message.formatted(exception.getHandlerName()));
+        return error(new ApplicationException());
+    }
+
+    @ExceptionHandler(ApplicationException.class)
+    public ApiResponse<?> handle(ApplicationException exception) {
+        log.warn("Application exception: {}", exception);
+        return error(exception);
+    }
+}

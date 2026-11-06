@@ -1,0 +1,59 @@
+package com.mj.spring.boot.core.exception.handler;
+
+import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.response.ApiError;
+import com.mj.spring.boot.core.response.ApiResponse;
+import java.util.Objects;
+import org.springframework.context.MessageSource;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.databind.DatabindException;
+
+/**
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
+ *
+ * @author Montaser Jamal
+ * @email montaser.jjs@proton.me
+ * @created 04-11-2026
+ * @since 1.0.0
+ */
+
+@RestControllerAdvice
+public final class WebMvcExceptionHandler extends BaseExceptionHandler {
+
+    public WebMvcExceptionHandler(MessageSource messageSource) {
+        super(messageSource);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ApiResponse<?> handle(HttpMessageNotReadableException ex) {
+        Throwable caused = ex.getCause();
+
+        if (caused instanceof DatabindException e) {
+            return handle(e);
+        } else if (caused instanceof StreamReadException e) {
+            return handle(e);
+        }
+
+        log.error("HttpMessageNotReadableException: {}", ex);
+        return error(new ApplicationException());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ApiResponse<?> handle(MethodArgumentNotValidException exception) {
+        var reasons = exception.getFieldErrors()
+                .stream()
+                .map(FieldError::getDefaultMessage)
+                .filter(Objects::nonNull)
+                .map(this::translateMessage)
+                .toList();
+
+        log.warn("MethodArgumentNotReadableException: {}", exception);
+        return new ApiResponse<>(new ApiError(HttpStatus.BAD_REQUEST, reasons));
+    }
+}

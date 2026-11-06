@@ -1,0 +1,78 @@
+package com.mj.spring.boot.core.exception.handler;
+
+import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.response.ApiError;
+import com.mj.spring.boot.core.response.ApiResponse;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.exc.StreamReadException;
+import tools.jackson.databind.exc.InvalidFormatException;
+
+/**
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
+ *
+ * @author Montaser Jamal
+ * @email montaser.jjs@proton.me
+ * @created 03-11-2026
+ * @since 1.0.0
+ */
+
+abstract sealed class BaseExceptionHandler
+        permits
+        ApplicationExceptionHandler,
+        DataSourceExceptionHandler,
+        SecurityExceptionHandler,
+        ValidationExceptionHandler,
+        WebMvcExceptionHandler {
+
+    protected final Logger log = LoggerFactory.getLogger(getClass());
+
+    private final MessageSource messageSource;
+
+    protected BaseExceptionHandler(MessageSource messageSource) {
+        this.messageSource = Objects.requireNonNull(messageSource, "messageSource must not be null");
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ApiResponse<?> handle(RuntimeException exception) {
+        log.error("Unexpected exception", exception);
+        return error(new ApplicationException());
+    }
+
+    public ApiResponse<?> handle(JacksonException ex) {
+        Throwable caused = Optional.of(ex).map(Throwable::getCause).orElse(ex);
+        log.error("Jackson Error: ", ex);
+
+        if (caused instanceof ApplicationException e) {
+            return error(e); //bad request
+        } else if (caused instanceof InvalidFormatException e) {
+            log.warn("\tInvalidFormatException:- {}\n\n", e.getValue());
+            log.warn("\tInvalidFormatException:- {}\n\n", e.getOriginalMessage());
+            log.warn("\tInvalidFormatException:- {}\n\n", e.getPath());
+            log.warn("\tInvalidFormatException:- {}\n\n", e.getTargetType());
+
+            return error(new ApplicationException()); // internal server error
+        } else if (caused instanceof StreamReadException) {
+            return error(new ApplicationException()); // bad request
+        }
+
+        return error(new ApplicationException());
+    }
+
+    protected final ApiResponse<?> error(ApplicationException exception) {
+        var tMessage = translateMessage(exception.getMessage());
+        var error = new ApiError(exception.getHttpStatus(), List.of(tMessage));
+        return new ApiResponse<>(error);
+    }
+
+    protected final String translateMessage(String messageKey) {
+        return messageSource.getMessage(messageKey, null, LocaleContextHolder.getLocale());
+    }
+}
