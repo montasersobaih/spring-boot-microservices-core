@@ -1,9 +1,10 @@
 package com.mj.spring.boot.core.exception;
 
+import java.util.Objects;
 import org.springframework.http.HttpStatus;
 
 /**
- * <p><b>Project:</b> mini-order-system</p>
+ * <p><b>Project:</b> spring-boot-starter-microservice</p>
  *
  * @author Montaser Jamal
  * @email montaser.jjs@proton.me
@@ -11,29 +12,24 @@ import org.springframework.http.HttpStatus;
  * @since 1.0.0
  */
 
-public final class ApplicationException extends RuntimeException {
+public class ApplicationException extends RuntimeException {
 
-    private HttpStatus httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;
+    private final HttpStatus httpStatus;
 
     public ApplicationException() {
-        super("message.exception.system.unknown");
+        this("message.exception.system.unknown");
     }
 
-    public ApplicationException(String messageKey) {
-        super(messageKey);
+    public ApplicationException(String message) {
+        this(message, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    public ApplicationException(String messageKey, HttpStatus httpStatus) {
-        super(messageKey);
-        this.httpStatus = httpStatus;
+    public ApplicationException(String message, HttpStatus httpStatus) {
+        super(Objects.requireNonNull(message, "message must not be null"));
+        this.httpStatus = Objects.requireNonNull(httpStatus, "httpStatus must not be null");
     }
 
     public HttpStatus getHttpStatus() {
         return httpStatus;
-    }
-
-    @Override
-    public String getMessage() {
-        return super.getMessage();
     }
 }
