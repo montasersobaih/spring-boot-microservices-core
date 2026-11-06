@@ -1,2 +1,3 @@
 com.mj.spring.boot.core.autoconfigure.CQRSAutoConfiguration
 com.mj.spring.boot.core.autoconfigure.I18nAutoConfiguration
+com.mj.spring.boot.core.autoconfigure.JacksonAutoConfiguration
