@@ -34,27 +34,27 @@ class ValidationExceptionHandlerTest {
 
     @Test
     void translatesConstraintViolationMessages() {
-        Mockito.when(violation.getMessage()).thenReturn("message.exception.technical.unknown");
+        Mockito.when(violation.getMessage()).thenReturn("exception.technical.unhandled");
 
         var response = handler.handleConstraintViolation(new ConstraintViolationException(Set.of(violation)));
 
         assertThat(response.success()).isFalse();
         assertThat(response.error().code()).isEqualTo(HttpStatus.BAD_REQUEST.value());
         assertThat(response.error().reasons())
-                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+                .containsExactly("An unhandled error occurred. Please contact support if the problem persists.");
     }
 
     @Test
     void keepsUnknownMessageCodes() {
         Mockito.when(violation.getMessage()).thenReturn("validation.custom.code");
         var response = handler.handleConstraintViolation(new ConstraintViolationException(Set.of(violation)));
-        assertThat(response.error().reasons()).containsExactly("validation.custom.code");
+        assertThat(response.error().reasons()).containsExactly("message.validation.custom.code");
     }
 
     @Test
     void translatesUsingCurrentLocale() {
         LocaleContextHolder.setLocale(java.util.Locale.forLanguageTag("ar"));
-        Mockito.when(violation.getMessage()).thenReturn("message.exception.technical.unknown");
+        Mockito.when(violation.getMessage()).thenReturn("exception.technical.unhandled");
 
         var response = handler.handleConstraintViolation(new ConstraintViolationException(Set.of(violation)));
 

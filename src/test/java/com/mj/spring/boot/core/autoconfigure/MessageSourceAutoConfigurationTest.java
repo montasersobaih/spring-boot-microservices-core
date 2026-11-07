@@ -27,8 +27,8 @@ class MessageSourceAutoConfigurationTest {
 
     @Test
     void loadsDefaultMessagesForEnglish() {
-        var messageKey = "message.exception.technical.unknown";
-        var translation = "An unexpected error occurred. Please contact support if the problem persists.";
+        var messageKey = "message.exception.technical.unhandled";
+        var translation = "An unhandled error occurred. Please contact support if the problem persists.";
 
         assertThat(messageSource.getMessage(messageKey, null, DEFAULT_LANGUAGE)).isEqualTo(translation);
     }

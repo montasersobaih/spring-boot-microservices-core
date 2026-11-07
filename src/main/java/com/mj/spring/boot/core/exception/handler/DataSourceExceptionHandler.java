@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
@@ -31,6 +31,6 @@ public final class DataSourceExceptionHandler extends BaseExceptionHandler {
     public ApiResponse<?> handle(DataIntegrityViolationException exception) {
         var message = exception.getMostSpecificCause().getMessage();
         log.warn("Data integrity violation: {}", message);
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 }

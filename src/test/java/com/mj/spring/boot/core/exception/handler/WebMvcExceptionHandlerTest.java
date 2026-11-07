@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.support.TestFixtures;
 import java.lang.reflect.Method;
 import org.junit.jupiter.api.AfterEach;
@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class WebMvcExceptionHandlerTest {
 
     private static final String UNKNOWN_MESSAGE =
-            "An unexpected error occurred. Please contact support if the problem persists.";
+            "An unhandled error occurred. Please contact support if the problem persists.";
 
     private final WebMvcExceptionHandler handler = new WebMvcExceptionHandler(TestFixtures.messageSource());
 
@@ -36,7 +36,7 @@ class WebMvcExceptionHandlerTest {
     void handlesDatabindCauseWithItsApplicationExceptionStatus() {
         var databindException = Mockito.mock(DatabindException.class);
         Mockito.when(databindException.getCause())
-                .thenReturn(new ApplicationException("message.exception.technical.unknown", HttpStatus.CONFLICT));
+                .thenReturn(new TechnicalException("unhandled", HttpStatus.CONFLICT));
 
         var response = handler.handle(this.unreadable(databindException));
 
@@ -77,7 +77,7 @@ class WebMvcExceptionHandlerTest {
 
         Method method = Controller.class.getDeclaredMethod("handle", String.class);
         var bindingResult = new BeanPropertyBindingResult(new Object(), "sample");
-        bindingResult.addError(new FieldError("sample", "value", "message.exception.technical.unknown"));
+        bindingResult.addError(new FieldError("sample", "value", "exception.technical.unhandled"));
         bindingResult.addError(new FieldError("sample", "ignored", null));
         var exception = new MethodArgumentNotValidException(new MethodParameter(method, 0), bindingResult);
 

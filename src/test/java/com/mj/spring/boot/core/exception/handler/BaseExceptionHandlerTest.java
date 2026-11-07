@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.support.TestFixtures;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class BaseExceptionHandlerTest {
 
     private static final String UNKNOWN_MESSAGE =
-            "An unexpected error occurred. Please contact support if the problem persists.";
+            "An unhandled error occurred. Please contact support if the problem persists.";
 
     private final BaseExceptionHandler handler = new WebMvcExceptionHandler(TestFixtures.messageSource());
 
@@ -29,7 +29,7 @@ class BaseExceptionHandlerTest {
     void returnsWrappedApplicationExceptionWhenJacksonCauseIsApplicationException() {
         var jacksonException = Mockito.mock(JacksonException.class);
         Mockito.when(jacksonException.getCause())
-                .thenReturn(new ApplicationException("message.exception.technical.unknown", HttpStatus.CONFLICT));
+                .thenReturn(new TechnicalException("unhandled", HttpStatus.CONFLICT));
 
         var response = handler.handle(jacksonException);
 

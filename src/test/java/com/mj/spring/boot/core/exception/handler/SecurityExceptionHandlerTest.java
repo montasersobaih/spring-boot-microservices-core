@@ -25,6 +25,6 @@ class SecurityExceptionHandlerTest {
         assertThat(response.success()).isFalse();
         assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
         assertThat(response.error().reasons())
-                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+                .containsExactly("An unhandled error occurred. Please contact support if the problem persists.");
     }
 }

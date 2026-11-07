@@ -1,7 +1,8 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
-import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
+import com.mj.spring.boot.core.exception.BaseException;
+import com.mj.spring.boot.core.exception.technical.CQRSHandlerNotFoundException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
@@ -18,10 +19,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 
 @RestControllerAdvice
-public final class ApplicationExceptionHandler extends BaseExceptionHandler {
+public final class TechnicalExceptionHandler extends BaseExceptionHandler {
 
     @Autowired
-    public ApplicationExceptionHandler(MessageSource messageSource) {
+    public TechnicalExceptionHandler(MessageSource messageSource) {
         super(messageSource);
     }
 
@@ -29,11 +30,11 @@ public final class ApplicationExceptionHandler extends BaseExceptionHandler {
     public ApiResponse<?> handle(CQRSHandlerNotFoundException exception) {
         var message = super.translateMessage(exception.getMessage());
         log.warn("CQRS handler not found: {}", message.formatted(exception.getHandlerName()));
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 
-    @ExceptionHandler(ApplicationException.class)
-    public ApiResponse<?> handle(ApplicationException exception) {
+    @ExceptionHandler(TechnicalException.class)
+    public ApiResponse<?> handle(TechnicalException exception) {
         log.warn("Application exception: {}", super.translateMessage(exception.getMessage()));
         return error(exception);
     }

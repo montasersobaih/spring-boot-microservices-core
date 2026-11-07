@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.autoconfigure;
 
-import com.mj.spring.boot.core.exception.handler.ApplicationExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.TechnicalExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.DataSourceExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.SecurityExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.ValidationExceptionHandler;
@@ -27,8 +27,8 @@ public class ExceptionHandlingAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    ApplicationExceptionHandler applicationExceptionHandler(MessageSource messageSource) {
-        return new ApplicationExceptionHandler(messageSource);
+    TechnicalExceptionHandler applicationExceptionHandler(MessageSource messageSource) {
+        return new TechnicalExceptionHandler(messageSource);
     }
 
     @Configuration(proxyBeanMethods = false)

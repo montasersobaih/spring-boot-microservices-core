@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.constant;
 
-import com.mj.spring.boot.core.exception.UnSupportedLanguage;
+import com.mj.spring.boot.core.exception.technical.UnSupportedLanguage;
 import com.mj.spring.boot.core.utilities.StringUtils;
 
 /**

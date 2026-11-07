@@ -1,6 +1,7 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.BaseException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiError;
 import com.mj.spring.boot.core.response.ApiResponse;
 import java.util.List;
@@ -26,11 +27,13 @@ import tools.jackson.databind.exc.InvalidFormatException;
 
 abstract sealed class BaseExceptionHandler
         permits
-        ApplicationExceptionHandler,
+        TechnicalExceptionHandler,
         DataSourceExceptionHandler,
         SecurityExceptionHandler,
         ValidationExceptionHandler,
         WebMvcExceptionHandler {
+
+    private static final String MESSAGE_KEY_PREFIX = "message.";
 
     protected final Logger log = LoggerFactory.getLogger(getClass());
 
@@ -43,14 +46,14 @@ abstract sealed class BaseExceptionHandler
     @ExceptionHandler(RuntimeException.class)
     public ApiResponse<?> handle(RuntimeException exception) {
         log.error("Unexpected exception {}", exception.getMessage());
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 
     public ApiResponse<?> handle(JacksonException exception) {
         Throwable caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
         log.error("Jackson Error: {}", exception.getMessage());
 
-        if (caused instanceof ApplicationException e) {
+        if (caused instanceof BaseException e) {
             return error(e); //bad request
         } else if (caused instanceof InvalidFormatException e) {
             log.warn("\tInvalidFormatException:- {}", e.getValue());
@@ -58,21 +61,22 @@ abstract sealed class BaseExceptionHandler
             log.warn("\tInvalidFormatException:- {}", e.getPath());
             log.warn("\tInvalidFormatException:- {}", e.getTargetType());
 
-            return error(new ApplicationException()); // internal server error
+            return error(new TechnicalException()); // internal server error
         } else if (caused instanceof StreamReadException) {
-            return error(new ApplicationException()); // bad request
+            return error(new TechnicalException()); // bad request
         }
 
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 
-    protected final ApiResponse<?> error(ApplicationException exception) {
+    protected final ApiResponse<?> error(BaseException exception) {
         var tMessage = translateMessage(exception.getMessage());
         var error = new ApiError(exception.getHttpStatus(), List.of(tMessage));
         return new ApiResponse<>(error);
     }
 
     protected final String translateMessage(String messageKey) {
-        return messageSource.getMessage(messageKey, null, LocaleContextHolder.getLocale());
+        return messageSource.getMessage(
+                MESSAGE_KEY_PREFIX + messageKey, null, LocaleContextHolder.getLocale());
     }
 }

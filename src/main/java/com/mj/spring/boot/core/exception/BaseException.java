@@ -12,24 +12,25 @@ import org.springframework.http.HttpStatus;
  * @since 1.0.0
  */
 
-public class ApplicationException extends RuntimeException {
+public abstract class BaseException extends RuntimeException {
 
     private final HttpStatus httpStatus;
 
-    public ApplicationException() {
-        this("message.exception.technical.unknown");
-    }
-
-    public ApplicationException(String message) {
+    public BaseException(String message) {
         this(message, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    public ApplicationException(String message, HttpStatus httpStatus) {
-        super(Objects.requireNonNull(message, "message must not be null"));
+    public BaseException(String message, HttpStatus httpStatus) {
+        super("exception." + Objects.requireNonNull(message, "message must not be null"));
         this.httpStatus = Objects.requireNonNull(httpStatus, "httpStatus must not be null");
     }
 
-    public HttpStatus getHttpStatus() {
+    public final HttpStatus getHttpStatus() {
         return httpStatus;
+    }
+
+    @Override
+    public final String getMessage() {
+        return super.getMessage();
     }
 }

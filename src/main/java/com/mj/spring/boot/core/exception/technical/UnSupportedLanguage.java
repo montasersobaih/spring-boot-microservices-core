@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception;
+package com.mj.spring.boot.core.exception.technical;
 
 import org.springframework.http.HttpStatus;
 
@@ -11,9 +11,9 @@ import org.springframework.http.HttpStatus;
  * @since 1.0.0
  */
 
-public final class UnSupportedLanguage extends ApplicationException{
+public final class UnSupportedLanguage extends TechnicalException {
 
     public UnSupportedLanguage() {
-        super("message.exception.technical.i18n.unsupported-language", HttpStatus.NOT_ACCEPTABLE);
+        super("i18n.unsupported-language", HttpStatus.NOT_ACCEPTABLE);
     }
 }

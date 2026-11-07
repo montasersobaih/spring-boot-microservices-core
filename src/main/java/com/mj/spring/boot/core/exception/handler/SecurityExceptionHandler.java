@@ -1,7 +1,9 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
+import com.mj.spring.boot.core.response.ApiError;
 import com.mj.spring.boot.core.response.ApiResponse;
+import java.util.List;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
@@ -28,6 +30,6 @@ public final class SecurityExceptionHandler extends BaseExceptionHandler {
     public ApiResponse<?> handle(AccessDeniedException exception) {
         log.warn("Access denied: {}", exception.getMessage());
         // HttpStatus.FORBIDDEN
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 }

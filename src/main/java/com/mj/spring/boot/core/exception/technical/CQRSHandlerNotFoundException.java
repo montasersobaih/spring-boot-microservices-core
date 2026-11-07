@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception;
+package com.mj.spring.boot.core.exception.technical;
 
 /**
  * <p><b>Project:</b> spring-boot-starter-microservice</p>
@@ -9,12 +9,12 @@ package com.mj.spring.boot.core.exception;
  * @since 1.0.0
  */
 
-public final class CQRSHandlerNotFoundException extends ApplicationException {
+public final class CQRSHandlerNotFoundException extends TechnicalException {
 
     private final String handlerName;
 
     public CQRSHandlerNotFoundException(String handlerName) {
-        super("message.exception.technical.cqrs.handler-not-found");
+        super("cqrs.handler-not-found");
         this.handlerName = handlerName;
     }
 

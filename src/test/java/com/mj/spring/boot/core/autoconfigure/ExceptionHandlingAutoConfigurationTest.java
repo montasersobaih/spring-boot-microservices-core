@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.autoconfigure;
 
-import com.mj.spring.boot.core.exception.handler.ApplicationExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.TechnicalExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.DataSourceExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.SecurityExceptionHandler;
 import com.mj.spring.boot.core.exception.handler.ValidationExceptionHandler;
@@ -40,7 +40,7 @@ class ExceptionHandlingAutoConfigurationTest {
                 MessageSourceConfiguration.class);
         context.refresh();
 
-        assertThat(context.getBean(ApplicationExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(TechnicalExceptionHandler.class)).isNotNull();
         assertThat(context.getBean(DataSourceExceptionHandler.class)).isNotNull();
         assertThat(context.getBean(SecurityExceptionHandler.class)).isNotNull();
         assertThat(context.getBean(ValidationExceptionHandler.class)).isNotNull();

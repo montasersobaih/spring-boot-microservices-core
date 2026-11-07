@@ -1,6 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiError;
 import com.mj.spring.boot.core.response.ApiResponse;
 import java.util.Objects;
@@ -41,7 +41,7 @@ public final class WebMvcExceptionHandler extends BaseExceptionHandler {
         }
 
         log.error("HttpMessageNotReadableException: {}", exception.getMessage());
-        return error(new ApplicationException());
+        return error(new TechnicalException());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

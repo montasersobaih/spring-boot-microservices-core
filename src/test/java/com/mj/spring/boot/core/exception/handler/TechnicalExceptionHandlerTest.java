@@ -1,20 +1,20 @@
 package com.mj.spring.boot.core.exception.handler;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import com.mj.spring.boot.core.exception.ApplicationException;
-import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
-import com.mj.spring.boot.core.exception.UnSupportedLanguage;
+import com.mj.spring.boot.core.exception.technical.CQRSHandlerNotFoundException;
+import com.mj.spring.boot.core.exception.technical.TechnicalException;
+import com.mj.spring.boot.core.exception.technical.UnSupportedLanguage;
 import com.mj.spring.boot.core.support.TestFixtures;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 
-class ApplicationExceptionHandlerTest {
+import static org.assertj.core.api.Assertions.assertThat;
 
-    private final ApplicationExceptionHandler handler =
-            new ApplicationExceptionHandler(TestFixtures.messageSource());
+class TechnicalExceptionHandlerTest {
+
+    private final TechnicalExceptionHandler handler =
+            new TechnicalExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {
@@ -23,13 +23,13 @@ class ApplicationExceptionHandlerTest {
 
     @Test
     void handlesApplicationExceptionWithItsStatus() {
-        var response = handler.handle(new ApplicationException("message.exception.technical.unknown"));
+        var response = handler.handle(new TechnicalException());
 
         assertThat(response.success()).isFalse();
         assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
         assertThat(response.error().status()).isEqualTo("Internal Server Error");
         assertThat(response.error().reasons())
-                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+                .containsExactly("An unhandled error occurred. Please contact support if the problem persists.");
     }
 
     @Test
@@ -48,14 +48,14 @@ class ApplicationExceptionHandlerTest {
 
         assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
         assertThat(response.error().reasons())
-                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+                .containsExactly("An unhandled error occurred. Please contact support if the problem persists.");
     }
 
     @Test
     void translatesUsingCurrentLocale() {
         LocaleContextHolder.setLocale(java.util.Locale.forLanguageTag("ar"));
 
-        var response = handler.handle(new ApplicationException());
+        var response = handler.handle(new TechnicalException());
 
         assertThat(response.error().reasons())
                 .containsExactly("حدث خطأ غير متوقع. يُرجى التواصل مع الدعم الفني إذا استمرت المشكلة.");
