@@ -1,7 +1,7 @@
 package com.mj.spring.boot.core.constant;
 
 import com.mj.spring.boot.core.exception.UnSupportedLanguage;
-import java.util.Optional;
+import com.mj.spring.boot.core.utilities.StringUtils;
 
 /**
  * <p><b>Project:</b> spring-boot-starter-microservice</p>
@@ -21,9 +21,10 @@ public enum SupportedLanguage {
     ES;
 
     public static SupportedLanguage from(String language) {
-        return Optional.ofNullable(language)
-                .map(String::toUpperCase)
-                .map(SupportedLanguage::valueOf)
-                .orElseThrow(UnSupportedLanguage::new);
+        try {
+            return valueOf(StringUtils.toUpperCase(language));
+        } catch (IllegalArgumentException | NullPointerException ex) {
+            throw new UnSupportedLanguage();
+        }
     }
 }
