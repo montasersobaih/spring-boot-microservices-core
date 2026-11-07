@@ -5,7 +5,6 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -35,7 +34,7 @@ class ValidationExceptionHandlerTest {
 
     @Test
     void translatesConstraintViolationMessages() {
-        Mockito.when(violation.getMessage()).thenReturn("message.exception.system.unknown");
+        Mockito.when(violation.getMessage()).thenReturn("message.exception.technical.unknown");
 
         var response = handler.handleConstraintViolation(new ConstraintViolationException(Set.of(violation)));
 
@@ -55,7 +54,7 @@ class ValidationExceptionHandlerTest {
     @Test
     void translatesUsingCurrentLocale() {
         LocaleContextHolder.setLocale(java.util.Locale.forLanguageTag("ar"));
-        Mockito.when(violation.getMessage()).thenReturn("message.exception.system.unknown");
+        Mockito.when(violation.getMessage()).thenReturn("message.exception.technical.unknown");
 
         var response = handler.handleConstraintViolation(new ConstraintViolationException(Set.of(violation)));
 

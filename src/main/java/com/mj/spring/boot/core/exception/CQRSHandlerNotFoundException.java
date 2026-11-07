@@ -14,7 +14,7 @@ public final class CQRSHandlerNotFoundException extends ApplicationException {
     private final String handlerName;
 
     public CQRSHandlerNotFoundException(String handlerName) {
-        super("message.exception.system.cqrs.handler-not-found");
+        super("message.exception.technical.cqrs.handler-not-found");
         this.handlerName = handlerName;
     }
 

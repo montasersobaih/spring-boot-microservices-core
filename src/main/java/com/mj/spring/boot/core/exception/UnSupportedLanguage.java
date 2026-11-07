@@ -14,6 +14,6 @@ import org.springframework.http.HttpStatus;
 public final class UnSupportedLanguage extends ApplicationException{
 
     public UnSupportedLanguage() {
-        super("message.exception.system.i18n.unsupported-language", HttpStatus.NOT_ACCEPTABLE);
+        super("message.exception.technical.i18n.unsupported-language", HttpStatus.NOT_ACCEPTABLE);
     }
 }

@@ -23,7 +23,7 @@ class ApplicationExceptionHandlerTest {
 
     @Test
     void handlesApplicationExceptionWithItsStatus() {
-        var response = handler.handle(new ApplicationException("message.exception.system.unknown"));
+        var response = handler.handle(new ApplicationException("message.exception.technical.unknown"));
 
         assertThat(response.success()).isFalse();
         assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());

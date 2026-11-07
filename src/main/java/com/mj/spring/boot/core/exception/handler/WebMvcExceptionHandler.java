@@ -31,8 +31,8 @@ public final class WebMvcExceptionHandler extends BaseExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ApiResponse<?> handle(HttpMessageNotReadableException ex) {
-        Throwable caused = ex.getCause();
+    public ApiResponse<?> handle(HttpMessageNotReadableException exception) {
+        Throwable caused = exception.getCause();
 
         if (caused instanceof DatabindException e) {
             return handle(e);
@@ -40,7 +40,7 @@ public final class WebMvcExceptionHandler extends BaseExceptionHandler {
             return handle(e);
         }
 
-        log.error("HttpMessageNotReadableException: {}", ex);
+        log.error("HttpMessageNotReadableException: {}", exception.getMessage());
         return error(new ApplicationException());
     }
 
@@ -53,7 +53,7 @@ public final class WebMvcExceptionHandler extends BaseExceptionHandler {
                 .map(this::translateMessage)
                 .toList();
 
-        log.warn("MethodArgumentNotReadableException: {}", exception);
+        log.warn("MethodArgumentNotReadableException: {}", exception.getMessage());
         return new ApiResponse<>(new ApiError(HttpStatus.BAD_REQUEST, reasons));
     }
 }

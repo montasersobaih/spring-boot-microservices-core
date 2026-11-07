@@ -3,9 +3,7 @@ package com.mj.spring.boot.core.constant;
 import com.mj.spring.boot.core.exception.UnSupportedLanguage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.EmptySource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.HttpStatus;
 
@@ -35,7 +33,7 @@ class SupportedLanguageTest {
     void rejectsMissingOrNullLanguage(String language) {
         assertThatThrownBy(() -> SupportedLanguage.from(language))
                 .isInstanceOf(UnSupportedLanguage.class)
-                .hasMessage("message.exception.system.i18n.unsupported-language")
+                .hasMessage("message.exception.technical.i18n.unsupported-language")
                 .satisfies(exception -> assertThat(((UnSupportedLanguage) exception).getHttpStatus())
                         .isEqualTo(HttpStatus.NOT_ACCEPTABLE));
     }

@@ -29,7 +29,7 @@ class BaseExceptionHandlerTest {
     void returnsWrappedApplicationExceptionWhenJacksonCauseIsApplicationException() {
         var jacksonException = Mockito.mock(JacksonException.class);
         Mockito.when(jacksonException.getCause())
-                .thenReturn(new ApplicationException("message.exception.system.unknown", HttpStatus.CONFLICT));
+                .thenReturn(new ApplicationException("message.exception.technical.unknown", HttpStatus.CONFLICT));
 
         var response = handler.handle(jacksonException);
 

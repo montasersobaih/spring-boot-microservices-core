@@ -1,10 +1,8 @@
 package com.mj.spring.boot.core.command;
 
 import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -50,7 +48,7 @@ class DefaultCommandExecutorTest {
 
         assertThatThrownBy(() -> executor.execute(new TestCommand()))
                 .isInstanceOf(CQRSHandlerNotFoundException.class)
-                .hasMessage("message.exception.cqrs.handler-not-found")
+                .hasMessage("message.exception.technical.cqrs.handler-not-found")
                 .satisfies(exception -> assertThat(((CQRSHandlerNotFoundException) exception)
                         .getHandlerName()).isEqualTo("testCommandHandler"));
     }

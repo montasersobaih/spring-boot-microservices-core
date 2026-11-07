@@ -36,7 +36,7 @@ class WebMvcExceptionHandlerTest {
     void handlesDatabindCauseWithItsApplicationExceptionStatus() {
         var databindException = Mockito.mock(DatabindException.class);
         Mockito.when(databindException.getCause())
-                .thenReturn(new ApplicationException("message.exception.system.unknown", HttpStatus.CONFLICT));
+                .thenReturn(new ApplicationException("message.exception.technical.unknown", HttpStatus.CONFLICT));
 
         var response = handler.handle(this.unreadable(databindException));
 
@@ -77,7 +77,7 @@ class WebMvcExceptionHandlerTest {
 
         Method method = Controller.class.getDeclaredMethod("handle", String.class);
         var bindingResult = new BeanPropertyBindingResult(new Object(), "sample");
-        bindingResult.addError(new FieldError("sample", "value", "message.exception.system.unknown"));
+        bindingResult.addError(new FieldError("sample", "value", "message.exception.technical.unknown"));
         bindingResult.addError(new FieldError("sample", "ignored", null));
         var exception = new MethodArgumentNotValidException(new MethodParameter(method, 0), bindingResult);
 

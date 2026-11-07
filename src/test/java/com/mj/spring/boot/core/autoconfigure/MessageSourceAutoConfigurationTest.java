@@ -27,7 +27,7 @@ class MessageSourceAutoConfigurationTest {
 
     @Test
     void loadsDefaultMessagesForEnglish() {
-        var messageKey = "message.exception.system.unknown";
+        var messageKey = "message.exception.technical.unknown";
         var translation = "An unexpected error occurred. Please contact support if the problem persists.";
 
         assertThat(messageSource.getMessage(messageKey, null, DEFAULT_LANGUAGE)).isEqualTo(translation);
@@ -36,7 +36,7 @@ class MessageSourceAutoConfigurationTest {
     @Test
     void loadsArabicMessages() {
         var language = Locale.forLanguageTag("ar");
-        var messageKey = "message.exception.system.i18n.unsupported-language";
+        var messageKey = "message.exception.technical.i18n.unsupported-language";
         var translation = "اللغة غير مدعومة.";
 
         assertThat(messageSource.getMessage(messageKey, null, language)).isEqualTo(translation);

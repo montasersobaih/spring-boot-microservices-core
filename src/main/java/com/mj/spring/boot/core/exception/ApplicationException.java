@@ -17,7 +17,7 @@ public class ApplicationException extends RuntimeException {
     private final HttpStatus httpStatus;
 
     public ApplicationException() {
-        this("message.exception.system.unknown");
+        this("message.exception.technical.unknown");
     }
 
     public ApplicationException(String message) {
