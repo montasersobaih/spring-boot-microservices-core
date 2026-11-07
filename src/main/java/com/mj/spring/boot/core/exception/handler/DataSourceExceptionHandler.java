@@ -30,7 +30,7 @@ public final class DataSourceExceptionHandler extends BaseExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ApiResponse<?> handle(DataIntegrityViolationException exception) {
         var message = exception.getMostSpecificCause().getMessage();
-        log.error("Data integrity violation: {}", exception);
+        log.warn("Data integrity violation: {}", message);
         return error(new ApplicationException());
     }
 }

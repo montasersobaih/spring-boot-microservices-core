@@ -42,21 +42,21 @@ abstract sealed class BaseExceptionHandler
 
     @ExceptionHandler(RuntimeException.class)
     public ApiResponse<?> handle(RuntimeException exception) {
-        log.error("Unexpected exception", exception);
+        log.error("Unexpected exception {}", exception.getMessage());
         return error(new ApplicationException());
     }
 
-    public ApiResponse<?> handle(JacksonException ex) {
-        Throwable caused = Optional.of(ex).map(Throwable::getCause).orElse(ex);
-        log.error("Jackson Error: ", ex);
+    public ApiResponse<?> handle(JacksonException exception) {
+        Throwable caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
+        log.error("Jackson Error: {}", exception.getMessage());
 
         if (caused instanceof ApplicationException e) {
             return error(e); //bad request
         } else if (caused instanceof InvalidFormatException e) {
-            log.warn("\tInvalidFormatException:- {}\n\n", e.getValue());
-            log.warn("\tInvalidFormatException:- {}\n\n", e.getOriginalMessage());
-            log.warn("\tInvalidFormatException:- {}\n\n", e.getPath());
-            log.warn("\tInvalidFormatException:- {}\n\n", e.getTargetType());
+            log.warn("\tInvalidFormatException:- {}", e.getValue());
+            log.warn("\tInvalidFormatException:- {}", e.getOriginalMessage());
+            log.warn("\tInvalidFormatException:- {}", e.getPath());
+            log.warn("\tInvalidFormatException:- {}", e.getTargetType());
 
             return error(new ApplicationException()); // internal server error
         } else if (caused instanceof StreamReadException) {

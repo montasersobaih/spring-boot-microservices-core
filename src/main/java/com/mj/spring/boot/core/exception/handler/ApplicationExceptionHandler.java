@@ -34,7 +34,7 @@ public final class ApplicationExceptionHandler extends BaseExceptionHandler {
 
     @ExceptionHandler(ApplicationException.class)
     public ApiResponse<?> handle(ApplicationException exception) {
-        log.warn("Application exception: {}", exception);
+        log.warn("Application exception: {}", super.translateMessage(exception.getMessage()));
         return error(exception);
     }
 }
