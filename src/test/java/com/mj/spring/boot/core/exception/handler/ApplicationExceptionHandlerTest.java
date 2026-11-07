@@ -1,0 +1,63 @@
+package com.mj.spring.boot.core.exception.handler;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.mj.spring.boot.core.exception.ApplicationException;
+import com.mj.spring.boot.core.exception.CQRSHandlerNotFoundException;
+import com.mj.spring.boot.core.exception.UnSupportedLanguage;
+import com.mj.spring.boot.core.support.TestFixtures;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.http.HttpStatus;
+
+class ApplicationExceptionHandlerTest {
+
+    private final ApplicationExceptionHandler handler =
+            new ApplicationExceptionHandler(TestFixtures.messageSource());
+
+    @AfterEach
+    void resetLocale() {
+        LocaleContextHolder.resetLocaleContext();
+    }
+
+    @Test
+    void handlesApplicationExceptionWithItsStatus() {
+        var response = handler.handle(new ApplicationException("message.exception.system.unknown"));
+
+        assertThat(response.success()).isFalse();
+        assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        assertThat(response.error().status()).isEqualTo("Internal Server Error");
+        assertThat(response.error().reasons())
+                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+    }
+
+    @Test
+    void handlesUnsupportedLanguageWithNotAcceptableStatus() {
+        var response = handler.handle(new UnSupportedLanguage());
+
+        assertThat(response.error().code()).isEqualTo(HttpStatus.NOT_ACCEPTABLE.value());
+        assertThat(response.error().reasons()).containsExactly("Unsupported language.");
+    }
+
+    @Test
+    void handlesCqrsHandlerNotFoundAsUnknownServerError() {
+        var exception = new CQRSHandlerNotFoundException("createOrderCommandHandler");
+
+        var response = handler.handle(exception);
+
+        assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        assertThat(response.error().reasons())
+                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+    }
+
+    @Test
+    void translatesUsingCurrentLocale() {
+        LocaleContextHolder.setLocale(java.util.Locale.forLanguageTag("ar"));
+
+        var response = handler.handle(new ApplicationException());
+
+        assertThat(response.error().reasons())
+                .containsExactly("حدث خطأ غير متوقع. يُرجى التواصل مع الدعم الفني إذا استمرت المشكلة.");
+    }
+}

@@ -1,0 +1,30 @@
+package com.mj.spring.boot.core.exception.handler;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.mj.spring.boot.core.support.TestFixtures;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+
+class SecurityExceptionHandlerTest {
+
+    private final SecurityExceptionHandler handler = new SecurityExceptionHandler(TestFixtures.messageSource());
+
+    @AfterEach
+    void resetLocale() {
+        LocaleContextHolder.resetLocaleContext();
+    }
+
+    @Test
+    void handlesAccessDeniedAsUnknownServerError() {
+        var response = handler.handle(new AccessDeniedException("Access is denied"));
+
+        assertThat(response.success()).isFalse();
+        assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        assertThat(response.error().reasons())
+                .containsExactly("An unexpected error occurred. Please contact support if the problem persists.");
+    }
+}
