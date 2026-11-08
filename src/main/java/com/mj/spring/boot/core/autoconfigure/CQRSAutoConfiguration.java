@@ -21,7 +21,6 @@ import org.springframework.context.annotation.Bean;
 public final class CQRSAutoConfiguration {
 
     @Bean
-    @Autowired
     @ConditionalOnMissingBean(CommandExecutor.class)
     CommandExecutor executor(ApplicationContext applicationContext) {
         return new DefaultCommandExecutor(applicationContext);
