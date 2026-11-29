@@ -18,6 +18,10 @@ public record ApiError(
         List<String> reasons
 ) {
 
+    public ApiError(HttpStatus httpStatus, String status, List<String> reasons) {
+        this(httpStatus.value(), status, reasons);
+    }
+
     public ApiError(HttpStatus httpStatus, List<String> reasons) {
         this(httpStatus.value(), httpStatus.getReasonPhrase(), reasons);
     }
