@@ -14,6 +14,6 @@ import com.mj.spring.boot.core.utilities.StringUtils;
 public interface Command<R> {
 
     default String getHandlerName() {
-        return StringUtils.decapitalize(getClass().getSimpleName()).concat("Handler");
+        return StringUtils.deCapitalize(getClass().getSimpleName()).concat("Handler");
     }
 }

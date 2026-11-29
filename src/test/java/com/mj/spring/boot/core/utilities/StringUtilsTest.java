@@ -16,16 +16,16 @@ class StringUtilsTest {
     @Test
     void capitalizesFirstCharacterOnly() {
         assertThat(StringUtils.capitalize("hello")).isEqualTo("Hello");
-        assertThat(StringUtils.decapitalize("Hello")).isEqualTo("hello");
-        assertThat(StringUtils.decapitalize("URL")).isEqualTo("uRL");
+        assertThat(StringUtils.deCapitalize("Hello")).isEqualTo("hello");
+        assertThat(StringUtils.deCapitalize("URL")).isEqualTo("uRL");
     }
 
     @Test
     void returnsNullOrEmptyInputUnchanged() {
         assertThat(StringUtils.capitalize(null)).isNull();
-        assertThat(StringUtils.decapitalize(null)).isNull();
+        assertThat(StringUtils.deCapitalize(null)).isNull();
         assertThat(StringUtils.capitalize("")).isEmpty();
-        assertThat(StringUtils.decapitalize("")).isEmpty();
+        assertThat(StringUtils.deCapitalize("")).isEmpty();
     }
 
     @Test

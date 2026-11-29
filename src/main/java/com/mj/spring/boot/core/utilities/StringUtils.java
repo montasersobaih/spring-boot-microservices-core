@@ -29,20 +29,24 @@ public final class StringUtils {
         return perform(string, Character::toUpperCase);
     }
 
-    public static String decapitalize(String string) {
+    public static String deCapitalize(String string) {
         return perform(string, Character::toLowerCase);
-    }
-
-    public static boolean isNotBlank(String string) {
-        return !string.isBlank();
     }
 
     public static boolean isNullOrEmpty(String string) {
         return Objects.isNull(string) || string.isEmpty();
     }
 
+    public static boolean isNullOrBlank(String string) {
+	return Objects.isNull(string) || string.isBlank();
+    }
+
     public static boolean isNotEmpty(String string) {
         return !string.isEmpty();
+    }
+
+    public static boolean isNotBlank(String string) {
+        return !string.isBlank();
     }
 
     private static String perform(String string, Function<Character, Character> function) {
