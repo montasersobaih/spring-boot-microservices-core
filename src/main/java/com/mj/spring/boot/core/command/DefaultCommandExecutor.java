@@ -24,7 +24,7 @@ public final class DefaultCommandExecutor implements CommandExecutor {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends Command<R>, R> R execute(T command) {
-        var handlerName = command.getHandlerName();
+        var handlerName = command.handlerName();
 
         try {
             return ((CommandHandler<T, R>) context.getBean(handlerName)).handle(command);

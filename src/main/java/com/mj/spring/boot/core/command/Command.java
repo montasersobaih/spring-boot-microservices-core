@@ -13,7 +13,7 @@ import com.mj.spring.boot.core.utilities.StringUtils;
 
 public interface Command<R> {
 
-    default String getHandlerName() {
+    default String handlerName() {
         return StringUtils.deCapitalize(getClass().getSimpleName()).concat("Handler");
     }
 }

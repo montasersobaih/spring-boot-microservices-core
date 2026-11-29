@@ -9,13 +9,13 @@ class CommandTest {
     @Test
     void derivesHandlerNameFromCommandClass() {
         class CreateOrder implements Command<String> {}
-        assertThat(new CreateOrder().getHandlerName()).isEqualTo("createOrderHandler");
+        assertThat(new CreateOrder().handlerName()).isEqualTo("createOrderHandler");
     }
 
     @Test
     void derivesHandlerNameForAcronymPrefixedCommand() {
         class URLCommand implements Command<Void> {}
-        assertThat(new URLCommand().getHandlerName()).isEqualTo("uRLCommandHandler");
+        assertThat(new URLCommand().handlerName()).isEqualTo("uRLCommandHandler");
     }
 
     @Test
