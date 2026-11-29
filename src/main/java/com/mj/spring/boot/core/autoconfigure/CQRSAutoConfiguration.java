@@ -2,7 +2,6 @@ package com.mj.spring.boot.core.autoconfigure;
 
 import com.mj.spring.boot.core.command.CommandExecutor;
 import com.mj.spring.boot.core.command.DefaultCommandExecutor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationContext;
@@ -18,7 +17,7 @@ import org.springframework.context.annotation.Bean;
  */
 
 @AutoConfiguration
-public final class CQRSAutoConfiguration {
+public class CQRSAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean(CommandExecutor.class)
