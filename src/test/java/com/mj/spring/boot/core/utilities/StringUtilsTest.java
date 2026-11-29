@@ -50,6 +50,15 @@ class StringUtilsTest {
     }
 
     @Test
+    void treatsNullEmptyAndWhitespaceAsNullOrBlank() {
+        assertThat(StringUtils.isNullOrBlank(null)).isTrue();
+        assertThat(StringUtils.isNullOrBlank("")).isTrue();
+        assertThat(StringUtils.isNullOrBlank(" \t\n")).isTrue();
+        assertThat(StringUtils.isNullOrBlank("value")).isFalse();
+        assertThat(StringUtils.isNullOrBlank(" value ")).isFalse();
+    }
+
+    @Test
     void isNotBlankAndIsNotEmptyRejectNull() {
         assertThatThrownBy(() -> StringUtils.isNotBlank(null))
                 .isInstanceOf(NullPointerException.class);

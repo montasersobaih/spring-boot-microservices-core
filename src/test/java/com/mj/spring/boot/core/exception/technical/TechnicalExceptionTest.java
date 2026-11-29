@@ -25,6 +25,26 @@ class TechnicalExceptionTest {
         assertThat(exception.getHttpStatus()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @Test
+    void wrapsCauseWithUnhandledMessageByDefault() {
+        var cause = new IllegalStateException("boom");
+        var exception = new TechnicalException(cause);
+
+        assertThat(exception.getMessage()).isEqualTo("exception.technical.unhandled");
+        assertThat(exception.getCause()).isSameAs(cause);
+        assertThat(exception.getHttpStatus()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @Test
+    void carriesCustomMessageCauseAndStatus() {
+        var cause = new IllegalStateException("boom");
+        var exception = new TechnicalException("database.failure", cause, HttpStatus.SERVICE_UNAVAILABLE);
+
+        assertThat(exception.getMessage()).isEqualTo("exception.technical.database.failure");
+        assertThat(exception.getCause()).isSameAs(cause);
+        assertThat(exception.getHttpStatus()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
     @Nested
     class UnSupportedLanguageTest {
 

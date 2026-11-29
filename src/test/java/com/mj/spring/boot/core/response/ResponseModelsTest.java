@@ -40,6 +40,17 @@ class ResponseModelsTest {
     }
 
     @Test
+    void buildsApiErrorWithExplicitStatusForHttpStatusCode() {
+        var error = new ApiError(HttpStatus.BAD_REQUEST, "Client Error", List.of("invalid"));
+
+        assertThat(error.code()).isEqualTo(400);
+        assertThat(error.status()).isEqualTo("Client Error");
+        assertThat(error.reasons()).containsExactly("invalid");
+        assertThat(jsonMapper.writeValueAsString(error))
+                .isEqualTo("{\"code\":400,\"status\":\"Client Error\",\"reasons\":[\"invalid\"]}");
+    }
+
+    @Test
     void exposesPaginationValues() {
         var pagination = new Pagination(2, 25, 120L, 5);
         var serialized = jsonMapper.writeValueAsString(pagination);

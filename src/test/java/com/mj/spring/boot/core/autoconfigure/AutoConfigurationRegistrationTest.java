@@ -32,6 +32,7 @@ class AutoConfigurationRegistrationTest {
 
         assertThat(registered).containsExactlyInAnyOrderElementsOf(List.of(
                 CQRSAutoConfiguration.class.getName(),
+                ExceptionHandlingAutoConfiguration.class.getName(),
                 I18nAutoConfiguration.class.getName(),
                 JacksonAutoConfiguration.class.getName()
         ));

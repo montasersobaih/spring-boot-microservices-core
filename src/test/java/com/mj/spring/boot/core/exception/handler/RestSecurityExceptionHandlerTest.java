@@ -20,11 +20,12 @@ class RestSecurityExceptionHandlerTest {
     }
 
     @Test
-    void handlesAccessDeniedAsUnknownServerError() {
+    void handlesAccessDeniedAsForbidden() {
         var response = handler.handle(new AccessDeniedException("Access is denied"));
 
         assertThat(response.success()).isFalse();
-        assertThat(response.error().code()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        assertThat(response.error().code()).isEqualTo(HttpStatus.FORBIDDEN.value());
+        assertThat(response.error().status()).isEqualTo("Forbidden");
         assertThat(response.error().reasons())
                 .containsExactly("An unhandled error occurred. Please contact support if the problem persists.");
     }

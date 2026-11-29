@@ -31,6 +31,26 @@ class BaseExceptionTest {
     }
 
     @Test
+    void carriesCauseWithDefaultInternalServerErrorStatus() {
+        var cause = new IllegalStateException("boom");
+        var exception = new BaseException("operation.failed", cause) {};
+
+        assertThat(exception.getMessage()).isEqualTo("exception.operation.failed");
+        assertThat(exception.getCause()).isSameAs(cause);
+        assertThat(exception.getHttpStatus()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @Test
+    void carriesCauseWithCustomStatus() {
+        var cause = new IllegalStateException("boom");
+        var exception = new BaseException("operation.failed", cause, HttpStatus.CONFLICT) {};
+
+        assertThat(exception.getMessage()).isEqualTo("exception.operation.failed");
+        assertThat(exception.getCause()).isSameAs(cause);
+        assertThat(exception.getHttpStatus()).isEqualTo(HttpStatus.CONFLICT);
+    }
+
+    @Test
     void rejectsNullMessageAndStatus() {
         assertThatThrownBy(() -> new BaseException(null) {})
                 .isInstanceOf(NullPointerException.class)
