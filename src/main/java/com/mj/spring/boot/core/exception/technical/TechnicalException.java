@@ -18,11 +18,19 @@ public class TechnicalException extends BaseException {
         this("unhandled");
     }
 
+    public TechnicalException(Throwable cause) {
+        this("unhandled", cause, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
     public TechnicalException(String message) {
-        this(message, HttpStatus.INTERNAL_SERVER_ERROR);
+        this(message, null, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     public TechnicalException(String message, HttpStatus httpStatus) {
-        super("technical." + message, httpStatus);
+        this(message, null, httpStatus);
+    }
+
+    public TechnicalException(String message, Throwable cause, HttpStatus httpStatus) {
+        super("technical." + message, cause, httpStatus);
     }
 }
