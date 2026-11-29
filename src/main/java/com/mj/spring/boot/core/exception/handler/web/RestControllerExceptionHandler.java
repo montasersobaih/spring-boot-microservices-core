@@ -42,7 +42,7 @@ public final class RestControllerExceptionHandler extends RestBaseExceptionHandl
         }
 
         log.error("HttpMessageNotReadableException: {}", exception.getMessage());
-        return error(new TechnicalException(exception));
+        return error(new TechnicalException());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

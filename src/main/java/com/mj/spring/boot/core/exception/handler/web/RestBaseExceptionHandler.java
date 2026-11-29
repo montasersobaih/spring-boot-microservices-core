@@ -40,7 +40,7 @@ public abstract class RestBaseExceptionHandler {
     @ExceptionHandler(RuntimeException.class)
     public ApiResponse<?> handle(RuntimeException exception) {
         log.error("Unhandled exception thrown", exception);
-        return error(new TechnicalException(exception));
+        return error(new TechnicalException());
     }
 
     public ApiResponse<?> handle(JacksonException exception) {
@@ -64,9 +64,6 @@ public abstract class RestBaseExceptionHandler {
     }
 
     protected final ApiResponse<?> error(BaseException exception) {
-        var caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
-        log.error("", caused);
-
         var tMessage = translateMessage(exception.getMessage());
         return new ApiResponse<>(new ApiError(exception.getHttpStatus(), List.of(tMessage)));
     }

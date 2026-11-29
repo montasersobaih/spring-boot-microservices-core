@@ -3,6 +3,7 @@ package com.mj.spring.boot.core.exception.handler.web;
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiResponse;
 import org.springframework.context.MessageSource;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
@@ -28,6 +29,6 @@ public final class RestSecurityExceptionHandler extends RestBaseExceptionHandler
     public ApiResponse<?> handle(AccessDeniedException exception) {
         log.warn("Access denied: {}", exception.getMessage());
         // HttpStatus.FORBIDDEN
-        return error(new TechnicalException());
+        return error(new TechnicalException("unhandled", HttpStatus.FORBIDDEN));
     }
 }
