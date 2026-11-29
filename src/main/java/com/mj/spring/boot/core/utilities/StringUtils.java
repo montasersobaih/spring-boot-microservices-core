@@ -38,7 +38,7 @@ public final class StringUtils {
     }
 
     public static boolean isNullOrBlank(String string) {
-	return Objects.isNull(string) || string.isBlank();
+        return Objects.isNull(string) || string.isBlank();
     }
 
     public static boolean isNotEmpty(String string) {
