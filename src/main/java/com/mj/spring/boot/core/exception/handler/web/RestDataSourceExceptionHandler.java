@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception.handler;
+package com.mj.spring.boot.core.exception.handler.web;
 
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiResponse;
@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
@@ -17,13 +18,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * @since 1.0.0
  */
 
-@RestControllerAdvice
-public final class DataSourceExceptionHandler extends BaseExceptionHandler {
+@RestControllerAdvice(annotations = RestController.class)
+public final class RestDataSourceExceptionHandler extends RestBaseExceptionHandler {
 
     private static final String DUPLICATE_ENTRY = "Duplicate entry";
 
     @Autowired
-    public DataSourceExceptionHandler(MessageSource messageSource) {
+    public RestDataSourceExceptionHandler(MessageSource messageSource) {
         super(messageSource);
     }
 

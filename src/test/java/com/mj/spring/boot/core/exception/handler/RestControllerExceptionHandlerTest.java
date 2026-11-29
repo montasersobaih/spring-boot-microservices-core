@@ -1,5 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
+import com.mj.spring.boot.core.exception.handler.web.RestControllerExceptionHandler;
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.support.TestFixtures;
 import java.lang.reflect.Method;
@@ -20,12 +21,12 @@ import tools.jackson.databind.DatabindException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class WebMvcExceptionHandlerTest {
+class RestControllerExceptionHandlerTest {
 
     private static final String UNKNOWN_MESSAGE =
             "An unhandled error occurred. Please contact support if the problem persists.";
 
-    private final WebMvcExceptionHandler handler = new WebMvcExceptionHandler(TestFixtures.messageSource());
+    private final RestControllerExceptionHandler handler = new RestControllerExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {

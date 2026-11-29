@@ -1,5 +1,7 @@
 package com.mj.spring.boot.core.exception.handler;
 
+import com.mj.spring.boot.core.exception.handler.web.RestBaseExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestControllerExceptionHandler;
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.support.TestFixtures;
 import org.junit.jupiter.api.AfterEach;
@@ -13,12 +15,12 @@ import tools.jackson.databind.exc.InvalidFormatException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BaseExceptionHandlerTest {
+class RestBaseExceptionHandlerTest {
 
     private static final String UNKNOWN_MESSAGE =
             "An unhandled error occurred. Please contact support if the problem persists.";
 
-    private final BaseExceptionHandler handler = new WebMvcExceptionHandler(TestFixtures.messageSource());
+    private final RestBaseExceptionHandler handler = new RestControllerExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {

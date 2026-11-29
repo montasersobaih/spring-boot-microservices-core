@@ -1,5 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
+import com.mj.spring.boot.core.exception.handler.web.RestValidationExceptionHandler;
 import com.mj.spring.boot.core.support.TestFixtures;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -13,9 +14,9 @@ import org.springframework.http.HttpStatus;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SuppressWarnings("unchecked")
-class ValidationExceptionHandlerTest {
+class RestValidationExceptionHandlerTest {
 
-    private final ValidationExceptionHandler handler = new ValidationExceptionHandler(TestFixtures.messageSource());
+    private final RestValidationExceptionHandler handler = new RestValidationExceptionHandler(TestFixtures.messageSource());
 
     private ConstraintViolation<Object> violation = Mockito.mock(ConstraintViolation.class);
 

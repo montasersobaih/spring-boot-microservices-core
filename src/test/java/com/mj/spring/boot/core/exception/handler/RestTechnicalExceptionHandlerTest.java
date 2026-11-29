@@ -1,5 +1,6 @@
 package com.mj.spring.boot.core.exception.handler;
 
+import com.mj.spring.boot.core.exception.handler.web.RestTechnicalExceptionHandler;
 import com.mj.spring.boot.core.exception.technical.CQRSHandlerNotFoundException;
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.exception.technical.UnSupportedLanguage;
@@ -11,10 +12,10 @@ import org.springframework.http.HttpStatus;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class TechnicalExceptionHandlerTest {
+class RestTechnicalExceptionHandlerTest {
 
-    private final TechnicalExceptionHandler handler =
-            new TechnicalExceptionHandler(TestFixtures.messageSource());
+    private final RestTechnicalExceptionHandler handler =
+            new RestTechnicalExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {

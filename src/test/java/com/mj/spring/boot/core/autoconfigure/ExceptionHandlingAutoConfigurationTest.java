@@ -1,10 +1,10 @@
 package com.mj.spring.boot.core.autoconfigure;
 
-import com.mj.spring.boot.core.exception.handler.TechnicalExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.DataSourceExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.SecurityExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.ValidationExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.WebMvcExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestTechnicalExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestDataSourceExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestSecurityExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestValidationExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestControllerExceptionHandler;
 import com.mj.spring.boot.core.support.TestFixtures;
 import java.util.Objects;
 import org.junit.jupiter.api.AfterEach;
@@ -40,11 +40,11 @@ class ExceptionHandlingAutoConfigurationTest {
                 MessageSourceConfiguration.class);
         context.refresh();
 
-        assertThat(context.getBean(TechnicalExceptionHandler.class)).isNotNull();
-        assertThat(context.getBean(DataSourceExceptionHandler.class)).isNotNull();
-        assertThat(context.getBean(SecurityExceptionHandler.class)).isNotNull();
-        assertThat(context.getBean(ValidationExceptionHandler.class)).isNotNull();
-        assertThat(context.getBean(WebMvcExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(RestTechnicalExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(RestDataSourceExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(RestSecurityExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(RestValidationExceptionHandler.class)).isNotNull();
+        assertThat(context.getBean(RestControllerExceptionHandler.class)).isNotNull();
     }
 
     @Configuration(proxyBeanMethods = false)

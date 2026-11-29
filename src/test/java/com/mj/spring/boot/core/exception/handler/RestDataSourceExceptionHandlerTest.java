@@ -2,6 +2,7 @@ package com.mj.spring.boot.core.exception.handler;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.mj.spring.boot.core.exception.handler.web.RestDataSourceExceptionHandler;
 import com.mj.spring.boot.core.support.TestFixtures;
 import java.sql.SQLException;
 import org.junit.jupiter.api.AfterEach;
@@ -10,9 +11,9 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 
-class DataSourceExceptionHandlerTest {
+class RestDataSourceExceptionHandlerTest {
 
-    private final DataSourceExceptionHandler handler = new DataSourceExceptionHandler(TestFixtures.messageSource());
+    private final RestDataSourceExceptionHandler handler = new RestDataSourceExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {

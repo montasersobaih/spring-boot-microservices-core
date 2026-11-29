@@ -1,10 +1,10 @@
 package com.mj.spring.boot.core.autoconfigure;
 
-import com.mj.spring.boot.core.exception.handler.TechnicalExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.DataSourceExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.SecurityExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.ValidationExceptionHandler;
-import com.mj.spring.boot.core.exception.handler.WebMvcExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestTechnicalExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestDataSourceExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestSecurityExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestValidationExceptionHandler;
+import com.mj.spring.boot.core.exception.handler.web.RestControllerExceptionHandler;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -27,8 +27,8 @@ public class ExceptionHandlingAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    TechnicalExceptionHandler applicationExceptionHandler(MessageSource messageSource) {
-        return new TechnicalExceptionHandler(messageSource);
+    RestTechnicalExceptionHandler applicationExceptionHandler(MessageSource messageSource) {
+        return new RestTechnicalExceptionHandler(messageSource);
     }
 
     @Configuration(proxyBeanMethods = false)
@@ -37,8 +37,8 @@ public class ExceptionHandlingAutoConfiguration {
 
         @Bean
         @ConditionalOnMissingBean
-        DataSourceExceptionHandler daoExceptionHandler(MessageSource messageSource) {
-            return new DataSourceExceptionHandler(messageSource);
+        RestDataSourceExceptionHandler daoExceptionHandler(MessageSource messageSource) {
+            return new RestDataSourceExceptionHandler(messageSource);
         }
     }
 
@@ -48,8 +48,8 @@ public class ExceptionHandlingAutoConfiguration {
 
         @Bean
         @ConditionalOnMissingBean
-        SecurityExceptionHandler securityExceptionHandler(MessageSource messageSource) {
-            return new SecurityExceptionHandler(messageSource);
+        RestSecurityExceptionHandler securityExceptionHandler(MessageSource messageSource) {
+            return new RestSecurityExceptionHandler(messageSource);
         }
     }
 
@@ -59,8 +59,8 @@ public class ExceptionHandlingAutoConfiguration {
 
         @Bean
         @ConditionalOnMissingBean
-        ValidationExceptionHandler validationExceptionHandler(MessageSource messageSource) {
-            return new ValidationExceptionHandler(messageSource);
+        RestValidationExceptionHandler validationExceptionHandler(MessageSource messageSource) {
+            return new RestValidationExceptionHandler(messageSource);
         }
     }
 
@@ -70,8 +70,8 @@ public class ExceptionHandlingAutoConfiguration {
 
         @Bean
         @ConditionalOnMissingBean
-        WebMvcExceptionHandler webMvcExceptionHandler(MessageSource messageSource) {
-            return new WebMvcExceptionHandler(messageSource);
+        RestControllerExceptionHandler webMvcExceptionHandler(MessageSource messageSource) {
+            return new RestControllerExceptionHandler(messageSource);
         }
     }
 }

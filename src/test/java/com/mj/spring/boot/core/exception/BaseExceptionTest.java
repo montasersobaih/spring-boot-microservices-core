@@ -1,6 +1,5 @@
 package com.mj.spring.boot.core.exception;
 
-import com.mj.spring.boot.core.exception.technical.UnSupportedLanguage;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
@@ -36,7 +35,7 @@ class BaseExceptionTest {
         assertThatThrownBy(() -> new BaseException(null) {})
                 .isInstanceOf(NullPointerException.class)
                 .hasMessage("message must not be null");
-        assertThatThrownBy(() -> new BaseException("message", null) {})
+        assertThatThrownBy(() -> new BaseException("message", (HttpStatus) null) {})
                 .isInstanceOf(NullPointerException.class)
                 .hasMessage("httpStatus must not be null");
     }

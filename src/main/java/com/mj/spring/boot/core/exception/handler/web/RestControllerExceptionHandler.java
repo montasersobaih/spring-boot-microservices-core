@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception.handler;
+package com.mj.spring.boot.core.exception.handler.web;
 
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
 import com.mj.spring.boot.core.response.ApiError;
@@ -10,6 +10,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tools.jackson.core.exc.StreamReadException;
 import tools.jackson.databind.DatabindException;
@@ -23,10 +24,10 @@ import tools.jackson.databind.DatabindException;
  * @since 1.0.0
  */
 
-@RestControllerAdvice
-public final class WebMvcExceptionHandler extends BaseExceptionHandler {
+@RestControllerAdvice(annotations = RestController.class)
+public final class RestControllerExceptionHandler extends RestBaseExceptionHandler {
 
-    public WebMvcExceptionHandler(MessageSource messageSource) {
+    public RestControllerExceptionHandler(MessageSource messageSource) {
         super(messageSource);
     }
 
@@ -41,7 +42,7 @@ public final class WebMvcExceptionHandler extends BaseExceptionHandler {
         }
 
         log.error("HttpMessageNotReadableException: {}", exception.getMessage());
-        return error(new TechnicalException());
+        return error(new TechnicalException(exception));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

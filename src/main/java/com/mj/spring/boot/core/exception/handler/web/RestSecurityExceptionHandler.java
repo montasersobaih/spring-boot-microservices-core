@@ -1,13 +1,11 @@
-package com.mj.spring.boot.core.exception.handler;
+package com.mj.spring.boot.core.exception.handler.web;
 
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
-import com.mj.spring.boot.core.response.ApiError;
 import com.mj.spring.boot.core.response.ApiResponse;
-import java.util.List;
 import org.springframework.context.MessageSource;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
@@ -19,10 +17,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * @since 1.0.0
  */
 
-@RestControllerAdvice
-public final class SecurityExceptionHandler extends BaseExceptionHandler {
+@RestControllerAdvice(annotations = RestController.class)
+public final class RestSecurityExceptionHandler extends RestBaseExceptionHandler {
 
-    public SecurityExceptionHandler(MessageSource messageSource) {
+    public RestSecurityExceptionHandler(MessageSource messageSource) {
         super(messageSource);
     }
 

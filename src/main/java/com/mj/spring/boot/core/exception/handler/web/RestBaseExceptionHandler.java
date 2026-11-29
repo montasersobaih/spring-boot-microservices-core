@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception.handler;
+package com.mj.spring.boot.core.exception.handler.web;
 
 import com.mj.spring.boot.core.exception.BaseException;
 import com.mj.spring.boot.core.exception.technical.TechnicalException;
@@ -25,13 +25,7 @@ import tools.jackson.databind.exc.InvalidFormatException;
  * @since 1.0.0
  */
 
-abstract sealed class BaseExceptionHandler
-        permits
-        TechnicalExceptionHandler,
-        DataSourceExceptionHandler,
-        SecurityExceptionHandler,
-        ValidationExceptionHandler,
-        WebMvcExceptionHandler {
+public abstract class RestBaseExceptionHandler {
 
     private static final String MESSAGE_KEY_PREFIX = "message.";
 
@@ -39,18 +33,18 @@ abstract sealed class BaseExceptionHandler
 
     private final MessageSource messageSource;
 
-    protected BaseExceptionHandler(MessageSource messageSource) {
+    protected RestBaseExceptionHandler(MessageSource messageSource) {
         this.messageSource = Objects.requireNonNull(messageSource, "messageSource must not be null");
     }
 
     @ExceptionHandler(RuntimeException.class)
     public ApiResponse<?> handle(RuntimeException exception) {
-        log.error("Unexpected exception {}", exception.getMessage());
-        return error(new TechnicalException());
+        log.error("Unhandled exception thrown", exception);
+        return error(new TechnicalException(exception));
     }
 
     public ApiResponse<?> handle(JacksonException exception) {
-        Throwable caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
+        var caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
         log.error("Jackson Error: {}", exception.getMessage());
 
         if (caused instanceof BaseException e) {
@@ -70,9 +64,11 @@ abstract sealed class BaseExceptionHandler
     }
 
     protected final ApiResponse<?> error(BaseException exception) {
+        var caused = Optional.of(exception).map(Throwable::getCause).orElse(exception);
+        log.error("", caused);
+
         var tMessage = translateMessage(exception.getMessage());
-        var error = new ApiError(exception.getHttpStatus(), List.of(tMessage));
-        return new ApiResponse<>(error);
+        return new ApiResponse<>(new ApiError(exception.getHttpStatus(), List.of(tMessage)));
     }
 
     protected final String translateMessage(String messageKey) {

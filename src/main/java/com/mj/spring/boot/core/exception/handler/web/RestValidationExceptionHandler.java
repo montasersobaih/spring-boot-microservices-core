@@ -1,4 +1,4 @@
-package com.mj.spring.boot.core.exception.handler;
+package com.mj.spring.boot.core.exception.handler.web;
 
 import com.mj.spring.boot.core.response.ApiError;
 import com.mj.spring.boot.core.response.ApiResponse;
@@ -7,6 +7,7 @@ import jakarta.validation.ConstraintViolationException;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
@@ -18,10 +19,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * @since 1.0.0
  */
 
-@RestControllerAdvice
-public final class ValidationExceptionHandler extends BaseExceptionHandler {
+@RestControllerAdvice(annotations = RestController.class)
+public final class RestValidationExceptionHandler extends RestBaseExceptionHandler {
 
-    public ValidationExceptionHandler(MessageSource messageSource) {
+    public RestValidationExceptionHandler(MessageSource messageSource) {
         super(messageSource);
     }
 

@@ -2,6 +2,7 @@ package com.mj.spring.boot.core.exception.handler;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.mj.spring.boot.core.exception.handler.web.RestSecurityExceptionHandler;
 import com.mj.spring.boot.core.support.TestFixtures;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -9,9 +10,9 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 
-class SecurityExceptionHandlerTest {
+class RestSecurityExceptionHandlerTest {
 
-    private final SecurityExceptionHandler handler = new SecurityExceptionHandler(TestFixtures.messageSource());
+    private final RestSecurityExceptionHandler handler = new RestSecurityExceptionHandler(TestFixtures.messageSource());
 
     @AfterEach
     void resetLocale() {
